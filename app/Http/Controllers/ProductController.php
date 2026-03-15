@@ -90,9 +90,43 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    // public function update(Request $request, Product $product)
+    // {
+    //     // Validasi
+    //     $validated = $request->validate([
+    //         'name' => 'sometimes|string|min:3|max:255',
+    //         'price' => 'sometimes|integer|min:0',
+    //         'qty' => 'sometimes|integer|min:0',
+    //         'stock'=>'sometimes|integer|min:0'
+    //     ],
+    //     [
+    //         'name.min' => 'Nama minimal 3 karakter',
+    //     ]);
+
+    //     $product->update($validated);
+
+    //     // Return API
+    //     return $this->successResponse($product, "produk berhasil dikirim");
+    // }
+    public function update(Request $request, int $id)
     {
-        //
+        // Validasi
+        $validated = $request->validate([
+            'name' => 'sometimes|string|min:3|max:255',
+            'price' => 'sometimes|integer|min:0',
+            'qty' => 'sometimes|integer|min:0',
+            'stock'=>'sometimes|integer|min:0'
+        ],
+        [
+            'name.min' => 'Nama minimal 3 karakter',
+        ]);
+
+        $product = Product::findOrFail($id);
+
+        $product->update($validated);
+
+        // Return API
+        return $this->successResponse($product, "produk berhasil dikirim");
     }
 
     /**
@@ -100,6 +134,17 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $productName = $product->name;
+        $product->delete();
+
+        return $this->successResponse(null,"produk $productName berhasil di hapus");
+    }
+
+    public function trashed()
+    {
+        $deletedProduct = Product::onlyTrashed()->get();
+
+        return $this->successResponse($deletedProduct, "Berhasil mendapatkan data");
     }
 }

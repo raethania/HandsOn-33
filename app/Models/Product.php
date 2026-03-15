@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
+    use SoftDeletes;
+    
     protected $fillable = [
         'name',
         'price',
@@ -19,7 +22,8 @@ class Product extends Model
 
     protected $hidden = [
         'created_ad',
-        'update_at'
+        'update_at',
+        'deleted_at'
     ];
 
     protected $casts = [
@@ -29,7 +33,8 @@ class Product extends Model
         'category_id' => 'integer',
         'is_active' => 'boolean',
         'created_ad' => 'datetime',
-        'update_at' => 'datetime'
+        'update_at' => 'datetime',
+        'deleted_at' => 'datetime'
     ];
 
     protected $appends = [
